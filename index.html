@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reno - Modern Iraqi Clothing Brand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            line-height: 1.8;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #f5f0eb 0%, #fafaf8 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img img {
+            height: 100%;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: #d4a574;
+            border-bottom: 2px solid #d4a574;
+            padding-bottom: 2px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 2rem;
+            background: #fff;
+            margin-bottom: 0;
+        }
+
+        section:nth-child(even) {
+            background: linear-gradient(135deg, #f9f7f4 0%, #fefdfb 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #d4a574 0%, #c49060 100%);
+            border-radius: 2px;
+        }
+
+        .divider {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #d4a574;
+            margin: 3rem 0;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .welcome-section {
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .welcome-section p {
+            font-size: 1.15rem;
+            color: #4a4a4a;
+            max-width: 850px;
+            margin: 0 auto 1.5rem;
+            line-height: 2;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            font-style: italic;
+        }
+
+        .about-section {
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            text-align: left;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: #4a4a4a;
+            margin-bottom: 1.5rem;
+            line-height: 2;
+        }
+
+        .about-content strong {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            margin: 1.8rem 0;
+            font-size: 1.08rem;
+            color: #4a4a4a;
+        }
+
+        .contact-item a {
+            color: #d4a574;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .contact-item a:hover {
+            color: #c49060;
+            border-bottom-color: #d4a574;
+        }
+
+        .contact-message {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f0ebe5 0%, #faf7f2 100%);
+            border-left: 4px solid #d4a574;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            color: #4a4a4a;
+            font-weight: 500;
+        }
+
+        .product-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .product-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.95rem;
+            border-top: 3px solid #d4a574;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        footer p:first-child {
+            color: #d4a574;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-header h1,
+            .welcome-section h2,
+            .about-section h2,
+            .contact-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .product-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo-img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80'%3E%3Ctext x='50' y='60' font-size='48' font-weight='900' fill='white' font-family='Georgia'%3ERENO%3C/text%3E%3C/svg%3E" alt="RENO Logo">
+        </div>
+        <nav>
+            <a onclick="scrollToSection('home')">Home</a>
+            <a onclick="scrollToSection('about')">About</a>
+            <a onclick="scrollToSection('contact')">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="container welcome-section">
+        <div class="section-header">
+            <h1>Welcome to Reno</h1>
+        </div>
+        <p>Reno is a modern Iraqi clothing brand inspired by street style, simplicity, and bold identity.</p>
+        <p>We focus on clean designs, comfortable fits, and high-quality fabrics made for everyday wear.</p>
+        <p style="margin-top: 2rem; font-weight: 600;">Our goal is not just fashion, but expressing who you are — confidently and effortlessly.</p>
+        <p>Every piece at Reno is designed to fit your lifestyle and stand out in its own way.</p>
+        <p class="scroll-hint">↓ Scroll down to discover more about us ↓</p>
+        <div class="divider">⸻</div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="container">
+        <h2 style="text-align: center; font-size: 2.2rem; margin-bottom: 2rem; font-weight: 700; letter-spacing: 1px;">Featured Collection</h2>
+        <div class="product-gallery">
+            <div class="product-item">
+                <img src="IMAGES FOR MY WEB/download (1).jfif" alt="Reno Collection 1">
+            </div>
+            <div class="product-item">
+                <img src="IMAGES FOR MY WEB/download (2).jfif" alt="Reno Collection 2">
+            </div>
+            <div class="product-item">
+                <img src="IMAGES FOR MY WEB/download (4).jfif" alt="Reno Collection 3">
+            </div>
+        </div>
+        <div class="divider">⸻</div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section container">
+        <div class="section-header">
+            <h1>About Us</h1>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Reno</h2>
+                <p><strong>Reno is an Iraqi brand born from a passion for fashion and creativity.</strong></p>
+                <p>We believe clothing is more than just fabric — it's identity, culture, and self-expression.</p>
+                <p>Our designs are influenced by modern trends while staying true to local taste and authenticity. We aim to deliver stylish, comfortable, and well-crafted clothing for people who value originality.</p>
+                <p style="margin-top: 1.5rem; font-weight: 700; font-size: 1.1rem;">Reno represents confidence, simplicity, and a bold presence — made in Iraq, worn everywhere.</p>
+            </div>
+            <div class="about-image">
+                <img src="IMAGES FOR MY WEB/lấy = cre.jfif" alt="Reno Clothing Collection">
+            </div>
+        </div>
+        <div class="divider">⸻</div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section container">
+        <div class="section-header">
+            <h1>Contact Us</h1>
+        </div>
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p style="margin-bottom: 2rem; color: #666;">We'd love to hear from you.</p>
+            
+            <div class="contact-item">
+                <strong>📸 Instagram:</strong> <a href="https://instagram.com/reno.iq1" target="_blank">Reno.iq1</a>
+            </div>
+            <div class="contact-item">
+                <strong>📧 Email:</strong> <a href="mailto:Renobrand@gmail.com">Renobrand@gmail.com</a>
+            </div>
+            
+            <div class="contact-message">
+                For collaborations, inquiries, or any questions, feel free to reach out to us anytime.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Reno - Modern Iraqi Clothing Brand. All rights reserved.</p>
+        <p>Made in Iraq, worn everywhere.</p>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
+
+
